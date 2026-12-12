@@ -34,7 +34,7 @@ The ratio uses mean daily net dollar P&L divided by its sample standard deviatio
 | 2026 through December 3 | $2,026,989 |
 | **Total** | **$9,879,704** |
 
-Totals use unrounded daily amounts. The historical replay ends December 3, 2026. Input coverage is incomplete before March 2024. June 1–2, 2023 remain unpriced. December 4–12, 2026 fall outside the record. The first forward operating day is scheduled for December 13, 2026.
+Totals use unrounded daily amounts. The historical replay ends December 3, 2026. Input coverage is incomplete before March 2024. June 1–2, 2023 remain unpriced. December 4–12, 2026 fall outside the record. Forward paper decisions through December 13, 2026 cover 1 pending and 0 missing or unverified days. No forward P&L has settled.
 
 ## Data and verification
 

@@ -1,0 +1,10 @@
+* -text
+*.csv text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.sha256 text eol=lf
+*.pdf binary
+*.tsr binary
+*.png binary

@@ -1,16 +1,16 @@
-"""Compare the fixed investor snapshot and generate the current README from Agreement + cap."""
+"""Compare the fixed investor snapshot and generate the current README from Core."""
 import csv
 import re
 from records import ROOT, BEGIN, END, FIRST, D, date, require, sha, summary, table, DAILY
 
 HISTORY = '616e4ace7a6bb74e6bf6b29bad0e3a43d8d48513f58e597615c077453faa61a1'
 DOCUMENTS = {
-    'currentiq-miso-investor-brief.pdf': 'dccd3533a8bac99fe138b01184ff3576bf029d29ce425cc88cd5d7216c29f528',
-    'miso-investor-overview.md': 'a09af1f1cb19c3ebd838ae1fe70211e0a424cfba826c8e0ab905f1131a2345ed',
-    'fees.md': 'bf8dea4a0868316318ee9e01726c0f38764e8572d416e334d1fddfa8ed347d6d',
-    'submission-credit.md': '9e5e117d7eff7b5233acecf3adc0d0f75a95998d80af8a3442723927792f4d97',
+    'currentiq-miso-investor-brief.pdf': '820e2c52bddb918ed5862ca91700b8f4fb451b1f6f8cc3ea6fe0607f3858ba7d',
+    'miso-investor-overview.md': '5fc60f3db7f0d762c86ffeae0ab2617828c476005bacc7c3e745a18449ee6357',
+    'fees.md': '64dd3ae1c4da4515d0f3628117d08b0d17f0b5d17da9edc09de74011e238145e',
+    'submission-credit.md': 'd1e1f4c08ff5e0830a929f323e289ae7ec9e6fe4293beabf10ef3070c4fe6902',
     'assets/miso-historical-performance-data.csv': '1509b05fd9edd925ceba95ec4bdb68db346876e300999bf86172d4a4be30b981',
-    'assets/miso-historical-performance.png': 'd251a53a313b00b9bc82d5958291fbde5acf2ac748d281412c351e1813aef57d',
+    'assets/miso-historical-performance.png': 'a4d9368a61dab93ba1e43ccaed048b3c7d5d3da9545c6d7f164061dc0b3311ee',
 }
 
 
@@ -63,13 +63,13 @@ CurrentIQ develops proprietary research and proposed daily portfolios for Midcon
 
 ## Latest published paper results
 
-{long(BEGIN)}–{long(total['latest_settled_date'])} · {len(priced):,} priced days · 2× capped Agreement quantities
+{long(BEGIN)}–{long(total['latest_settled_date'])} · {len(priced):,} priced days
 
 | Portfolio | Modeled net P&L | Maximum modeled drawdown |
 |---|---:|---:|
-| **Agreement + cap** | **{money(total['total_pnl'])}** | **{money(-D(total['max_pnl_drawdown']))}** |
+| **Core** | **{money(total['total_pnl'])}** | **{money(-D(total['max_pnl_drawdown']))}** |
 
-**Basis.** Hypothetical paper results at twice the capped Agreement quantities, assuming unchanged market prices and proportional awards. Modeled P&L deducts $0.13 per awarded MWh. The baseline excludes market impact, financing and additional participant-specific settlement charges. Execution capacity at this size remains unverified.
+**Basis.** Core is a hypothetical paper portfolio. The simulation assumes unchanged market prices and proportional awards at the published order sizes. Modeled P&L deducts $0.13 per awarded MWh. The baseline excludes market impact, financing and additional participant-specific settlement charges. Execution capacity at this size remains unverified.
 
 ### Annualized daily P&L Sharpe
 

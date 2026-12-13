@@ -1,6 +1,6 @@
 # CurrentIQ | MISO modeled fees and settlement
 
-**Agreement + cap · January 1, 2021 to December 3, 2026 · 2× historical simulation**
+**Core · January 1, 2021 to December 3, 2026 · Historical simulation**
 
 The baseline deducts **$0.13 for each awarded leg-MWh**. This fixed research assumption makes the calculation reproducible. Actual costs depend on settlement rates, activity and account-specific allocations. The model includes **zero price impact**.
 
@@ -16,7 +16,7 @@ Every awarded side counts once. If 6 MW of virtual supply and 6 MW of virtual de
 
 ## How an award becomes cash
 
-1. **Quantity.** The simulation multiplies completed allocations by two without changing relative weights or prices. It applies the historical clearing rules at the reported market prices.
+1. **Quantity.** Core uses 6 or 12 MW per matched leg and up to 12 MW of standalone demand per location-hour. The simulation applies the historical clearing rules at the reported market prices.
 2. **Day-ahead auction.** At a connected location, supply clears if the day-ahead auction price exceeds its offer. Demand clears if the price falls below its bid. The replay grants a full modeled award on a strict crossing and none at equality. A missing auction price receives zero awards. Actual marginal blocks can clear partially. [MISO guide, pages 11–12](https://cdn.misoenergy.org/Virtual%20Trading%20In%20MISO624133.pdf#page=11)
 3. **Settlement.** The model values supply at the day-ahead ex-post price minus the real-time price. It values demand at the reverse spread. For an award that turns uneconomic at the ex-post price, the single-block approximation uses the higher of offer and ex-post price for supply, or the lower of bid and ex-post price for demand. This adjustment enters gross P&L before the fee. MISO describes a separate make-whole mechanism. The model does not reproduce a participant statement. [MISO on ex-ante and ex-post pricing](https://help.misoenergy.org/knowledgebase/article/KA-01138/en-us)
 4. **Aggregation.** Multiply each adjusted spread by its awarded MWh, sum the signed cash values and deduct the fixed fee on absolute awarded volume. Exclude both June 1 and June 2, 2023 in full because some crossings lack settlement prices.

@@ -1,4 +1,4 @@
-"""Deterministic public Agreement + cap tables. All cash arithmetic uses decimal dollars."""
+"""Deterministic public Core tables. All cash arithmetic uses decimal dollars."""
 import csv
 import datetime as dt
 import hashlib
@@ -135,7 +135,7 @@ def output(evidence):
     require(len(replay)==2163 and hist['total_pnl']=='11788606.440000' and
             hist['max_pnl_drawdown']=='-448449.708000' and hist['gross_pnl']=='14261660.088000'
             and hist['awarded_mw']=='19023489.600000', 'Historical control totals')
-    meta = dict(portfolio='Agreement + cap', currency='USD', sizing_multiple=2, sizing_basis='Double each final capped Agreement order before modeled clearing', market_impact=False,
+    meta = dict(portfolio='Core', currency='USD', sizing_basis='Matched legs use 6 or 12 MW. Standalone demand is limited to 12 MW per location-hour before modeled clearing.', market_impact=False,
                 fee_per_awarded_mwh='0.13', last_record=daily[-1]['date'],
                 historical=dict(first=BEGIN, last=END, priced_days=2161, unpriced_days=['2023-06-01','2023-06-02'],
                     pre_march_2024='Conditional on incomplete input timestamps or node connectivity. Of 1,155 decisions, 828 use undated lagged price files.',

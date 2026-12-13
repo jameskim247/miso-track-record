@@ -1,12 +1,12 @@
 # CurrentIQ | MISO submission, credit and liquidity
 
-**Agreement + cap · Historical simulation through December 3, 2026 · 2× quantities**
+**Core · Historical simulation through December 3, 2026**
 
 At the displayed scale the portfolio submits up to **11,928 gross MW in one hour** and **233,826 gross MWh in one day**. With a hypothetical daily limit of 288,000 MWh and a $12/MWh marginal price differential, the MISO illustration yields **$6,912,000 of estimated virtual exposure**. No participant account or actual credit records underlie this calculation.
 
 ## From proposed MW to awarded MWh
 
-The simulation sizes the portfolio at twice the capped allocations before evaluating awards. For each hourly leg, 1 MW submitted for one hour contributes 1 MWh. Gross volume adds both sides without offsetting them. The ledger's `placed_mw` and `awarded_mw` fields sum these hourly quantities, so their daily totals represent MWh.
+Core determines order quantities before evaluating awards. For each hourly leg, 1 MW submitted for one hour contributes 1 MWh. Gross volume adds both sides without offsetting them. The ledger's `placed_mw` and `awarded_mw` fields sum these hourly quantities, so their daily totals represent MWh.
 
 | Daily gross volume | Median | Maximum | Total over 2,161 priced days |
 | --- | ---: | ---: | ---: |

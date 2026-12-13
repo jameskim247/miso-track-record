@@ -1,4 +1,4 @@
-"""Verify the frozen, aggregate Agreement + cap stress study without third-party packages.
+"""Verify the frozen, aggregate Core stress study without third-party packages.
 
 Run scripts/verify.py for full publication checks. For a rebuild, run
 python scripts/risk.py --build path/to/scenarios.csv from the repository root.
@@ -30,7 +30,7 @@ CASES = (
     ("drawdown-2025", "2025 June drawdown", "2025-06-21", "2025-06-24"),
 )
 SCENARIOS = {
-    "baseline": "Agreement + cap baseline",
+    "baseline": "Core baseline",
     "cost_10c": "Additional $0.10/MWh",
     "cost_25c": "Additional $0.25/MWh",
     "cost_50c": "Additional $0.50/MWh",
@@ -57,7 +57,7 @@ FEE = D("0.13")
 
 def require(test, message):
     if not test:
-        raise ValueError(f"Agreement + cap risk study: {message}")
+        raise ValueError(f"Core risk study: {message}")
 
 
 def shift(day, n):
@@ -233,13 +233,13 @@ def report(core, cases, series):
         amount, start, end = window(core, n, debits=True)
         reserve_rows.append(f"| {n} | {start} | {end} | {usd(-amount)} |")
 
-    return f"""# CurrentIQ | MISO Agreement + cap risk and stress tests
+    return f"""# CurrentIQ | MISO Core risk and stress tests
 
 **The worst modeled drawdown was {usd(mdd)}.** A failed submission can create a larger loss in a single day when the other side still clears. The modeled profit cushion before any extra charges was **${net/volume:.3f} per awarded MWh**.
 
-This study covers {priced:,} priced days from {START} to {END}. It holds the historical sample fixed as new paper days are published. The simulation doubles capped Agreement quantities and assumes unchanged prices and proportional awards with no baseline price impact. Execution at this size remains unverified. See [submission and credit](../docs/submission-credit.md) and [fees](../docs/fees.md).
+This study covers {priced:,} priced days from {START} to {END}. It holds the historical sample fixed as new paper days are published. Core assumes unchanged prices and proportional awards at the modeled order sizes. The baseline excludes market impact. Execution at this size remains unverified. See [submission and credit](../docs/submission-credit.md) and [fees](../docs/fees.md).
 
-[Agreement + cap daily results](../core/daily.csv) · [Historical cases](stress.csv) · [Daily paths](stress_daily.csv) · [Execution scenarios](execution_daily.csv)
+[Core daily results](../core/daily.csv) · [Historical cases](stress.csv) · [Daily paths](stress_daily.csv) · [Execution scenarios](execution_daily.csv)
 
 ## Historical losses
 
@@ -261,11 +261,11 @@ Each rolling window requires consecutive priced days. June 1–2, 2023 are unpri
 
 **2025 June drawdown.** The four-day decline ended on June 24. The portfolio returned to its prior high on August 14.
 
-Drawdown is cumulative net P&L less its running high, starting at zero. Recovery is the first close at or above the peak that preceded the event’s deepest loss. Event totals count only dates inside each window. The daily paths include the preceding peak as a zero reference for both extended declines and continue through recovery. Rows outside the window keep their Agreement + cap daily values for reconciliation.
+Drawdown is cumulative net P&L less its running high, starting at zero. Recovery is the first close at or above the peak that preceded the event’s deepest loss. Event totals count only dates inside each window. The daily paths include the preceding peak as a zero reference for both extended declines and continue through recovery. Rows outside the window keep their Core daily values for reconciliation.
 
 ## Execution sensitivity
 
-Agreement + cap modeled {placed:,.1f} MWh submitted and {volume:,.1f} MWh awarded ({volume/placed:.2%}). The baseline deducts $0.13 per awarded MWh. Each stress changes one assumption in isolation. The table shows the full historical path under each assumption, rounded to whole dollars and MWh.
+Core modeled {placed:,.1f} MWh submitted and {volume:,.1f} MWh awarded ({volume/placed:.2%}). The baseline deducts $0.13 per awarded MWh. Each stress changes one assumption in isolation. The table shows the full historical path under each assumption, rounded to whole dollars and MWh.
 
 | Scenario | Awarded MWh | Net P&L | Change | Maximum drawdown |
 |---|---:|---:|---:|---:|
@@ -305,7 +305,7 @@ A separate credit illustration uses a 288,000 MWh virtual limit × $12/MWh assum
 
 ## Verification scope
 
-The [risk verifier](../../scripts/risk.py) reconstructs the event paths, worst windows, liquidity tests and scenario summaries. Each published daily scenario links to a Agreement + cap row proof and reconciles gross P&L, modeled charges and net P&L. Volume columns sum the hourly MW quantities over the day, in MWh. The aggregate digest binds the frozen replay. Independent reproduction of individual order outcomes, rejected batches and location groups requires private execution inputs.
+The [risk verifier](../../scripts/risk.py) reconstructs the event paths, worst windows, liquidity tests and scenario summaries. Each published daily scenario links to a Core row proof and reconciles gross P&L, modeled charges and net P&L. Volume columns sum the hourly MW quantities over the day, in MWh. The aggregate digest binds the frozen replay. Independent reproduction of individual order outcomes, rejected batches and location groups requires private execution inputs.
 """
 
 
@@ -336,4 +336,4 @@ if __name__ == "__main__":
         for filename, content in files.items():
             (RISK / filename).write_bytes(content.encode("utf-8"))
     verify()
-    print("Agreement + cap risk study verified.")
+    print("Core risk study verified.")

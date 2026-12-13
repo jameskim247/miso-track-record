@@ -8,13 +8,13 @@ CurrentIQ develops proprietary research and proposed daily portfolios for Midcon
 
 ## Latest published paper results
 
-January 1, 2021–December 3, 2026 · 2,161 priced days · 2× capped Agreement quantities
+January 1, 2021–December 3, 2026 · 2,161 priced days
 
 | Portfolio | Modeled net P&L | Maximum modeled drawdown |
 |---|---:|---:|
-| **Agreement + cap** | **$11,788,606** | **$448,450** |
+| **Core** | **$11,788,606** | **$448,450** |
 
-**Basis.** Hypothetical paper results at twice the capped Agreement quantities, assuming unchanged market prices and proportional awards. Modeled P&L deducts $0.13 per awarded MWh. The baseline excludes market impact, financing and additional participant-specific settlement charges. Execution capacity at this size remains unverified.
+**Basis.** Core is a hypothetical paper portfolio. The simulation assumes unchanged market prices and proportional awards at the published order sizes. Modeled P&L deducts $0.13 per awarded MWh. The baseline excludes market impact, financing and additional participant-specific settlement charges. Execution capacity at this size remains unverified.
 
 ### Annualized daily P&L Sharpe
 

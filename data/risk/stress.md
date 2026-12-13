@@ -1,10 +1,10 @@
-# CurrentIQ | MISO Agreement + cap risk and stress tests
+# CurrentIQ | MISO Core risk and stress tests
 
 **The worst modeled drawdown was −$448,450.** A failed submission can create a larger loss in a single day when the other side still clears. The modeled profit cushion before any extra charges was **$0.620 per awarded MWh**.
 
-This study covers 2,161 priced days from 2021-01-01 to 2026-12-03. It holds the historical sample fixed as new paper days are published. The simulation doubles capped Agreement quantities and assumes unchanged prices and proportional awards with no baseline price impact. Execution at this size remains unverified. See [submission and credit](../docs/submission-credit.md) and [fees](../docs/fees.md).
+This study covers 2,161 priced days from 2021-01-01 to 2026-12-03. It holds the historical sample fixed as new paper days are published. Core assumes unchanged prices and proportional awards at the modeled order sizes. The baseline excludes market impact. Execution at this size remains unverified. See [submission and credit](../docs/submission-credit.md) and [fees](../docs/fees.md).
 
-[Agreement + cap daily results](../core/daily.csv) · [Historical cases](stress.csv) · [Daily paths](stress_daily.csv) · [Execution scenarios](execution_daily.csv)
+[Core daily results](../core/daily.csv) · [Historical cases](stress.csv) · [Daily paths](stress_daily.csv) · [Execution scenarios](execution_daily.csv)
 
 ## Historical losses
 
@@ -30,15 +30,15 @@ Each rolling window requires consecutive priced days. June 1–2, 2023 are unpri
 
 **2025 June drawdown.** The four-day decline ended on June 24. The portfolio returned to its prior high on August 14.
 
-Drawdown is cumulative net P&L less its running high, starting at zero. Recovery is the first close at or above the peak that preceded the event’s deepest loss. Event totals count only dates inside each window. The daily paths include the preceding peak as a zero reference for both extended declines and continue through recovery. Rows outside the window keep their Agreement + cap daily values for reconciliation.
+Drawdown is cumulative net P&L less its running high, starting at zero. Recovery is the first close at or above the peak that preceded the event’s deepest loss. Event totals count only dates inside each window. The daily paths include the preceding peak as a zero reference for both extended declines and continue through recovery. Rows outside the window keep their Core daily values for reconciliation.
 
 ## Execution sensitivity
 
-Agreement + cap modeled 266,981,769.6 MWh submitted and 19,023,489.6 MWh awarded (7.13%). The baseline deducts $0.13 per awarded MWh. Each stress changes one assumption in isolation. The table shows the full historical path under each assumption, rounded to whole dollars and MWh.
+Core modeled 266,981,769.6 MWh submitted and 19,023,489.6 MWh awarded (7.13%). The baseline deducts $0.13 per awarded MWh. Each stress changes one assumption in isolation. The table shows the full historical path under each assumption, rounded to whole dollars and MWh.
 
 | Scenario | Awarded MWh | Net P&L | Change | Maximum drawdown |
 |---|---:|---:|---:|---:|
-| Agreement + cap baseline | 19,023,490 | $11,788,606 | $0 | −$448,450 |
+| Core baseline | 19,023,490 | $11,788,606 | $0 | −$448,450 |
 | Additional $0.10/MWh | 19,023,490 | $9,886,257 | −$1,902,349 | −$477,513 |
 | Additional $0.25/MWh | 19,023,490 | $7,032,734 | −$4,755,872 | −$521,109 |
 | Additional $0.50/MWh | 19,023,490 | $2,276,862 | −$9,511,745 | −$987,624 |
@@ -92,4 +92,4 @@ A separate credit illustration uses a 288,000 MWh virtual limit × $12/MWh assum
 
 ## Verification scope
 
-The [risk verifier](../../scripts/risk.py) reconstructs the event paths, worst windows, liquidity tests and scenario summaries. Each published daily scenario links to a Agreement + cap row proof and reconciles gross P&L, modeled charges and net P&L. Volume columns sum the hourly MW quantities over the day, in MWh. The aggregate digest binds the frozen replay. Independent reproduction of individual order outcomes, rejected batches and location groups requires private execution inputs.
+The [risk verifier](../../scripts/risk.py) reconstructs the event paths, worst windows, liquidity tests and scenario summaries. Each published daily scenario links to a Core row proof and reconciles gross P&L, modeled charges and net P&L. Volume columns sum the hourly MW quantities over the day, in MWh. The aggregate digest binds the frozen replay. Independent reproduction of individual order outcomes, rejected batches and location groups requires private execution inputs.

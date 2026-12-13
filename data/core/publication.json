@@ -41,8 +41,7 @@
     "first": "2026-12-04",
     "last": "2026-12-13"
   },
-  "portfolio": "Agreement + cap",
-  "sizing_basis": "Double each final capped Agreement order before modeled clearing",
-  "sizing_multiple": 2,
+  "portfolio": "Core",
+  "sizing_basis": "Matched legs use 6 or 12 MW. Standalone demand is limited to 12 MW per location-hour before modeled clearing.",
   "units": "Hourly leg MW summed across both sides and hours, numerically MWh. Fill rate is total awarded divided by submitted quantity on priced days."
 }

@@ -2,11 +2,11 @@
 
 ## A capital and execution partnership for systematic virtual trading
 
-**Agreement + cap · Historical research through December 3, 2026 · 2× modeled quantities**
+**Core · Historical research through December 3, 2026**
 
 CurrentIQ seeks a partner with qualified access to the Midcontinent Independent System Operator (MISO) market, execution capability, collateral and an agreed risk mandate. CurrentIQ would provide proprietary research, proposed daily portfolios and reconciliation support.
 
-The Agreement + cap simulation earned **$11,788,606 after modeled transaction fees** across 2,161 priced days. The largest daily-close drawdown was **$448,450**. That result depends on proportional awards and unchanged market prices at twice the capped Agreement quantities. **Execution capacity remains unverified.** No actual orders, account returns or pre-deadline decisions are represented in this historical snapshot.
+The Core simulation earned **$11,788,606 after modeled transaction fees** across 2,161 priced days. The largest daily-close drawdown was **$448,450**. That result depends on proportional awards and unchanged market prices at the submitted volumes. **Execution capacity remains unverified.** No actual orders, account returns or pre-deadline decisions are represented in this historical snapshot.
 
 The most consequential question for a partner is how much margin survives execution. The simulation retained **$0.620 per awarded MWh** after its fee allowance. Another $0.25 per awarded MWh leaves $7.03 million. Another $0.50 leaves $2.28 million.
 
@@ -16,7 +16,7 @@ The most consequential question for a partner is how much margin survives execut
 
 ## Published results
 
-![Agreement + cap hypothetical cumulative net P&L and daily drawdown at 2× quantities, January 2021 through December 3, 2026. The deepest drawdown occurred in September 2021.](assets/miso-historical-performance.png)
+![Core hypothetical cumulative net P&L and daily drawdown, January 2021 through December 3, 2026. The deepest drawdown occurred in September 2021.](assets/miso-historical-performance.png)
 
 [Chart data](assets/miso-historical-performance-data.csv) · [Weekly](../core/weekly.csv) · [Monthly](../core/monthly.csv) · [Annual](../core/summary.csv) · [Reconciliation](../core/reconciliation.csv)
 
@@ -42,7 +42,7 @@ Annual drawdowns start at zero each January. The full series carries its high-wa
 
 The second row is the common comparison window across CurrentIQ publications. The third starts when historical disconnected-node reports were available for the pre-bid screen. The common window includes 60 days before that coverage began.
 
-Daily P&L Sharpe equals the mean of priced daily net dollars divided by their sample standard deviation and multiplied by √365, with a zero benchmark. Multiplying every amount by two leaves this ratio unchanged. Serial dependence, concentrated gains and historical model selection can weaken its predictive value.
+Daily P&L Sharpe equals the mean of priced daily net dollars divided by their sample standard deviation and multiplied by √365, with a zero benchmark. Serial dependence, concentrated gains and historical model selection can weaken its predictive value.
 
 ### Losses and concentration
 
@@ -56,7 +56,7 @@ Daily P&L Sharpe equals the mean of priced daily net dollars divided by their sa
 
 Virtual supply sells day-ahead and buys back in real time. Virtual demand buys day-ahead and sells back in real time. These financial positions expose the portfolio to price differences at each location. An award on only one side of an intended offset can leave directional exposure. [MISO virtual trading guide, pages 9 and 12](https://cdn.misoenergy.org/Virtual%20Trading%20In%20MISO624133.pdf#page=9)
 
-The model applies a 6 MW cap to standalone demand per location-hour, then doubles all order quantities. The resulting matched legs are 6 or 12 MW and standalone orders are at most 12 MW. Locations, direction, prices and proportions stay fixed. It models full awards on strict auction-price crossings at eligible locations and a single-block settlement adjustment. The historical prices do not respond to the proposed orders. MISO includes virtual orders in its auction and can partially clear marginal blocks. A larger submission may therefore change the award and the price. [Clearing and settlement assumptions](fees.md) · [MISO guide, pages 11–12](https://cdn.misoenergy.org/Virtual%20Trading%20In%20MISO624133.pdf#page=11)
+Core sizes matched legs at 6 or 12 MW and limits standalone demand to 12 MW per location-hour. The simulation models full awards on strict auction-price crossings at eligible locations and a single-block settlement adjustment. The historical prices do not respond to the proposed orders. MISO includes virtual orders in its auction and can partially clear marginal blocks. A larger submission may therefore change the award and the price. [Clearing and settlement assumptions](fees.md) · [MISO guide, pages 11–12](https://cdn.misoenergy.org/Virtual%20Trading%20In%20MISO624133.pdf#page=11)
 
 | Gross activity on priced days | Modeled amount |
 | --- | ---: |

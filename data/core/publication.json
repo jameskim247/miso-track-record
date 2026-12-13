@@ -3,7 +3,7 @@
   "currency": "USD",
   "fee_per_awarded_mwh": "0.13",
   "forward": {
-    "days": 0,
+    "days": 1,
     "decision_window": "10:00 inclusive to 10:30 exclusive Eastern time on the preceding date.",
     "first_scheduled_operating_day": "2026-12-14",
     "priced_days": 0,
@@ -35,7 +35,7 @@
     ]
   },
   "integrity": "proof_id hashes compact sorted UTF-8 JSON of all other CSV fields as strings. settlement_proof_id hashes the exact aggregate receipt bytes. Evidence digests bind private records. No independent validation of orders or fills is implied.",
-  "last_record": "2026-12-03",
+  "last_record": "2026-12-14",
   "market_impact": false,
   "outside_record": {
     "first": "2026-12-04",

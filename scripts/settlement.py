@@ -10,7 +10,7 @@ from records import BEGIN, END, FIRST, DAY, PROOF, D, date, sha, canonical, requ
 
 AMOUNTS = {'awarded_mw', 'gross_pnl', 'fees', 'pnl'}
 BASE = {'date', 'source', 'placed_mw', 'evidence_sha256', 'unpriced_orders', 'missing_auction_prices'}
-UNPRICED = {'2023-06-01':52, '2023-06-02':57}
+UNPRICED = {'2023-06-01':11, '2023-06-02':11}
 
 
 def digest(value):
@@ -58,7 +58,7 @@ def read(path):
 def priced(r):
     require(type(r['missing_auction_prices']) is int and r['missing_auction_prices']>=0, 'Missing price count')
     placed = amount(r['placed_mw'])
-    require(0<=placed<=144000, 'Daily submitted volume')
+    require(0<=placed<=288000, 'Daily submitted volume')
     if not r['unpriced_orders']:
         awards, fees = amount(r['awarded_mw']), amount(r['fees'])
         require(0<=awards<=placed and fees==D('0.13')*awards, 'Volume or fees '+r['date'])
@@ -99,7 +99,7 @@ def validated():
             continue
         require(set(c)=={'date','status','placed_mw','sealed_utc','commitment_sha256'} and
                 label=='sealed' and digest(c['commitment_sha256']) and
-                0<=amount(c['placed_mw'])<=144000, 'Decision commitment '+day)
+                0<=amount(c['placed_mw'])<=288000, 'Decision commitment '+day)
         token = p.with_suffix('.tsr')
         used.add(token)
         timestamp(c,token)

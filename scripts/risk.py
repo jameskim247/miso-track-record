@@ -1,4 +1,4 @@
-"""Verify the frozen, aggregate Core stress study without third-party packages.
+"""Verify the frozen, aggregate Agreement + cap stress study without third-party packages.
 
 Run scripts/verify.py for full publication checks. For a rebuild, run
 python scripts/risk.py --build path/to/scenarios.csv from the repository root.
@@ -23,20 +23,20 @@ EXECUTION = RISK / "execution_daily.csv"
 START, END = "2021-01-01", "2026-12-03"
 GAPS = {"2023-06-01", "2023-06-02"}
 # SHA-256 of the normalized private replay aggregates, before daily proof links.
-AGGREGATE_SHA = "f0f3b0e683f8a783a5eac1ccbd22a4caebad82fe7ec454b15847a11f139367ca"
+AGGREGATE_SHA = "8ad7e8edbd2ed9ba625ffef77db4febf65b8ce110182241c67731993877fecce"
 CASES = (
-    ("drawdown-2022", "2022 maximum drawdown", "2022-10-24", "2022-12-12"),
+    ("drawdown-2021", "2021 maximum drawdown", "2021-08-16", "2021-09-19"),
     ("elliott-2022", "Winter Storm Elliott", "2022-12-21", "2022-12-26"),
-    ("drawdown-2025", "2025 extended drawdown", "2025-04-27", "2025-07-11"),
+    ("drawdown-2025", "2025 June drawdown", "2025-06-21", "2025-06-24"),
 )
 SCENARIOS = {
-    "baseline": "Core baseline",
+    "baseline": "Agreement + cap baseline",
     "cost_10c": "Additional $0.10/MWh",
     "cost_25c": "Additional $0.25/MWh",
     "cost_50c": "Additional $0.50/MWh",
-    "da_adverse_1": "Adverse DA move of $1/MWh",
-    "da_adverse_2": "Adverse DA move of $2/MWh",
-    "da_adverse_5": "Adverse DA move of $5/MWh",
+    "spread_adverse_1": "Adverse spread move of $1/MWh",
+    "spread_adverse_2": "Adverse spread move of $2/MWh",
+    "spread_adverse_5": "Adverse spread move of $5/MWh",
     "half_awards": "Half of every award",
     "half_winning_awards": "Half of profitable awards",
     "reject_buy": "All demand orders fail once",
@@ -57,7 +57,7 @@ FEE = D("0.13")
 
 def require(test, message):
     if not test:
-        raise ValueError(f"Core risk study: {message}")
+        raise ValueError(f"Agreement + cap risk study: {message}")
 
 
 def shift(day, n):
@@ -87,7 +87,7 @@ def core_history():
         placed, award, gross, net = [D(r[k]) for k in ("placed_mw", "awarded_mw", "gross_pnl", "pnl")]
         require(gross - award * FEE == net and len(r["proof_id"]) == 64, day)
         core[day] = placed, award, gross, net, r["proof_id"]
-    require(len(core) == 2161 and sum(v[3] for v in core.values()) == D("9879704.178"),
+    require(len(core) == 2161 and sum(v[3] for v in core.values()) == D("11788606.440"),
             "historical baseline")
     return core
 
@@ -127,6 +127,8 @@ def execution(core, path):
                     require((2 * a, 2 * gross) == (q, g), (key, t))
                 elif key == "half_winning_awards":
                     require(q / 2 <= a <= q and net <= value, (key, t))
+                elif key.startswith("spread_adverse_"):
+                    require(a == q and net == value - D(key.split("_")[-1])*q, (key, t, "spread"))
                 elif key.startswith("congestion_"):
                     require(a == q and 0 <= value - net <= 10 * a, (key, t))
             line = f"{key},{t},{p:.1f},{a:.1f},{gross:.3f},{fee:.3f},{extra:.3f},{net:.3f}\n"
@@ -141,7 +143,7 @@ def execution(core, path):
         if key.startswith("reject_"):
             require(sum(v[1] != core[t][3] for t, v in values.items()) == 1, (key, "rejection"))
     for t, v in core.items():
-        a1, a2, a5 = (series[f"da_adverse_{n}"][t][0] for n in (1, 2, 5))
+        a1, a2, a5 = (series[f"spread_adverse_{n}"][t][0] for n in (1, 2, 5))
         require(a5 <= a2 <= a1 <= v[1], (t, "adverse awards"))
         require(series["congestion_3"][t][1] <= series["congestion_1"][t][1], (t, "congestion"))
     return series, csv_text(EXEC, table)
@@ -205,7 +207,7 @@ def report(core, cases, series):
     priced = len(core)
     volume, net, mdd = metrics(series["baseline"])
     placed = sum(v[0] for v in core.values())
-    require(mdd == cases[0][9] == D("-524647.848"), "maximum drawdown")
+    require(mdd == cases[0][9] == D("-448449.708"), "maximum drawdown")
     worst_rows = []
     for days in (1, 5, 7):
         val, start, end = window(core, days)
@@ -231,13 +233,13 @@ def report(core, cases, series):
         amount, start, end = window(core, n, debits=True)
         reserve_rows.append(f"| {n} | {start} | {end} | {usd(-amount)} |")
 
-    return f"""# CurrentIQ | MISO Core risk and stress tests
+    return f"""# CurrentIQ | MISO Agreement + cap risk and stress tests
 
 **The worst modeled drawdown was {usd(mdd)}.** A failed submission can create a larger loss in a single day when the other side still clears. The modeled profit cushion before any extra charges was **${net/volume:.3f} per awarded MWh**.
 
-This study covers {priced:,} priced days from {START} to {END}. It holds the historical sample fixed as new paper days are published. The 6× simulation assumes unchanged prices and proportional awards with no baseline price impact. Execution at this size remains unverified. See [submission and credit](../docs/submission-credit.md) and [fees](../docs/fees.md).
+This study covers {priced:,} priced days from {START} to {END}. It holds the historical sample fixed as new paper days are published. The simulation doubles capped Agreement quantities and assumes unchanged prices and proportional awards with no baseline price impact. Execution at this size remains unverified. See [submission and credit](../docs/submission-credit.md) and [fees](../docs/fees.md).
 
-[Core daily results](../core/daily.csv) · [Historical cases](stress.csv) · [Daily paths](stress_daily.csv) · [Execution scenarios](execution_daily.csv)
+[Agreement + cap daily results](../core/daily.csv) · [Historical cases](stress.csv) · [Daily paths](stress_daily.csv) · [Execution scenarios](execution_daily.csv)
 
 ## Historical losses
 
@@ -245,7 +247,7 @@ This study covers {priced:,} priced days from {START} to {END}. It holds the his
 |---:|---|---|---:|
 {chr(10).join(worst_rows)}
 
-Each rolling window requires consecutive priced days. June 1–2, 2023 are unpriced and excluded. The equity curve carries forward across this gap without estimating either result. Historical input coverage is incomplete before March 2024, including the two 2022 cases below.
+Each rolling window requires consecutive priced days. June 1–2, 2023 are unpriced and excluded. The equity curve carries forward across this gap without estimating either result. Historical input coverage is incomplete before March 2024, including the 2021 and 2022 cases below.
 
 ### Featured cases
 
@@ -253,17 +255,17 @@ Each rolling window requires consecutive priced days. June 1–2, 2023 are unpri
 |---|---|---:|---:|---:|---|---|---|
 {chr(10).join(case_rows)}
 
-**2022 maximum drawdown.** The largest single-day loss came on December 4. The decline ended on December 12, but the October peak was only regained the following May.
+**2021 maximum drawdown.** The portfolio fell from its August 15 high through September 19. September 16 was the worst daily loss in the full record. The portfolio recovered on November 12.
 
-**Winter Storm Elliott.** Positive cumulative P&L over the six days masks a loss on December 23. The event recovered its local high on December 24 while the broader portfolio remained below its October peak. This window overlaps the first case’s recovery.
+**Winter Storm Elliott.** The six-day gain included a December 23 loss. The portfolio recovered its December 22 high on December 24.
 
-**2025 extended drawdown.** The 76-day decline was smaller than the 2022 decline but took longer to reach its trough.
+**2025 June drawdown.** The four-day decline ended on June 24. The portfolio returned to its prior high on August 14.
 
-Drawdown is cumulative net P&L less its running high, starting at zero. Recovery is the first close at or above the peak that preceded the event’s deepest loss. Event totals count only dates inside each window. The daily paths include the preceding peak as a zero reference for both extended declines and continue through recovery. Rows outside the window keep their Core daily values for reconciliation.
+Drawdown is cumulative net P&L less its running high, starting at zero. Recovery is the first close at or above the peak that preceded the event’s deepest loss. Event totals count only dates inside each window. The daily paths include the preceding peak as a zero reference for both extended declines and continue through recovery. Rows outside the window keep their Agreement + cap daily values for reconciliation.
 
 ## Execution sensitivity
 
-Core modeled {placed:,.1f} MWh submitted and {volume:,.1f} MWh awarded ({volume/placed:.2%}). The baseline deducts $0.13 per awarded MWh. Each stress changes one assumption in isolation. The table shows the full historical path under each assumption, rounded to whole dollars and MWh.
+Agreement + cap modeled {placed:,.1f} MWh submitted and {volume:,.1f} MWh awarded ({volume/placed:.2%}). The baseline deducts $0.13 per awarded MWh. Each stress changes one assumption in isolation. The table shows the full historical path under each assumption, rounded to whole dollars and MWh.
 
 | Scenario | Awarded MWh | Net P&L | Change | Maximum drawdown |
 |---|---:|---:|---:|---:|
@@ -271,7 +273,7 @@ Core modeled {placed:,.1f} MWh submitted and {volume:,.1f} MWh awarded ({volume/
 
 **Charges.** The extra rates apply to all awarded volume and increase the market charges in the execution file. Prices and quantities stay fixed.
 
-**Day-ahead (DA) prices.** The stress raises both DA clearing and settlement prices for demand and lowers both for supply. The model checks the original limits again, drops orders that cease to cross, applies the original limit protection to settlement, holds real-time prices fixed and recomputes fees. These simultaneous adverse moves by side measure slippage risk. They do not describe a single market-wide clearing price or predict actual impact.
+**Adverse spreads.** Reduce the signed gross spread on every awarded MWh by $1, $2 or $5 and keep awards and fees fixed. These sensitivities do not rerun the auction, model limit protection under new prices or predict price impact. Historical auction inputs for a full repricing are incomplete.
 
 **Partial awards.** One case halves all quantities after clearing, scaling both gross P&L and charges. The other halves only awards that earn a positive net spread and keeps losing awards intact. It uses realized outcomes deliberately to measure extreme adverse selection. Neither specifies a probability of partial clearing. [MISO’s virtual trading guide]({MISO}#page=11) discusses marginal partial awards.
 
@@ -299,11 +301,11 @@ Suppose daily net losses must be funded immediately and positive receipts are un
 |---:|---|---|---:|
 {chr(10).join(reserve_rows)}
 
-A separate credit illustration uses a 144,000 MWh virtual limit × $12/MWh assumed differential × 2 = **$3,456,000** under [MISO’s exposure formula]({MISO}#page=4). Actual collateral and cash needs depend on the applicable differential, invoice timing, outstanding balances, resettlements and other account obligations. The delay scenarios are hypothetical cash-flow tests. Adding these reserves to credit or drawdown can double count exposures.
+A separate credit illustration uses a 288,000 MWh virtual limit × $12/MWh assumed differential × 2 = **$6,912,000** under [MISO’s exposure formula]({MISO}#page=4). Actual collateral and cash needs depend on the applicable differential, invoice timing, outstanding balances, resettlements and other account obligations. The delay scenarios are hypothetical cash-flow tests. Adding these reserves to credit or drawdown can double count exposures.
 
 ## Verification scope
 
-The [risk verifier](../../scripts/risk.py) reconstructs the event paths, worst windows, liquidity tests and scenario summaries. Each published daily scenario links to a Core row proof and reconciles gross P&L, modeled charges and net P&L. Volume columns sum the hourly MW quantities over the day, in MWh. The aggregate digest binds the frozen replay. Independent reproduction of individual order outcomes, rejected batches and location groups requires private execution inputs.
+The [risk verifier](../../scripts/risk.py) reconstructs the event paths, worst windows, liquidity tests and scenario summaries. Each published daily scenario links to a Agreement + cap row proof and reconciles gross P&L, modeled charges and net P&L. Volume columns sum the hourly MW quantities over the day, in MWh. The aggregate digest binds the frozen replay. Independent reproduction of individual order outcomes, rejected batches and location groups requires private execution inputs.
 """
 
 
@@ -334,4 +336,4 @@ if __name__ == "__main__":
         for filename, content in files.items():
             (RISK / filename).write_bytes(content.encode("utf-8"))
     verify()
-    print("Core risk study verified.")
+    print("Agreement + cap risk study verified.")

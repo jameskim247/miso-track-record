@@ -8,17 +8,17 @@ CurrentIQ develops proprietary research and proposed daily portfolios for Midcon
 
 ## Latest published paper results
 
-January 1, 2021–December 3, 2026 · 2,161 priced days · 6× modeled quantities
+January 1, 2021–December 3, 2026 · 2,161 priced days · 2× capped Agreement quantities
 
 | Portfolio | Modeled net P&L | Maximum modeled drawdown |
 |---|---:|---:|
-| **Core** | **$9,879,704** | **$524,648** |
+| **Agreement + cap** | **$11,788,606** | **$448,450** |
 
-**Basis.** Hypothetical paper results at six times the original research quantities, assuming unchanged market prices and proportional awards. Modeled P&L deducts $0.13 per awarded MWh. The baseline excludes market impact, financing and additional participant-specific settlement charges. Execution capacity at this size remains unverified.
+**Basis.** Hypothetical paper results at twice the capped Agreement quantities, assuming unchanged market prices and proportional awards. Modeled P&L deducts $0.13 per awarded MWh. The baseline excludes market impact, financing and additional participant-specific settlement charges. Execution capacity at this size remains unverified.
 
 ### Annualized daily P&L Sharpe
 
-**3.975** for the common comparison window **January 1, 2024–November 30, 2026** (1,065 daily observations). **3.372** across all priced days.
+**4.788** for the common comparison window **January 1, 2024–November 30, 2026** (1,065 daily observations). **4.267** across all priced days.
 
 The ratio uses mean daily net dollar P&L divided by its sample standard deviation, multiplied by √365, with a zero benchmark.
 
@@ -26,15 +26,15 @@ The ratio uses mean daily net dollar P&L divided by its sample standard deviatio
 
 | Period | Modeled net P&L |
 |---|---:|
-| 2021 | $2,039,496 |
-| 2022 | $2,527,700 |
-| 2023 | $1,043,000 |
-| 2024 | $1,173,994 |
-| 2025 | $1,068,526 |
-| 2026 through December 3 | $2,026,989 |
-| **Total** | **$9,879,704** |
+| 2021 | $2,082,202 |
+| 2022 | $2,743,722 |
+| 2023 | $1,698,562 |
+| 2024 | $1,648,688 |
+| 2025 | $1,303,534 |
+| 2026 through December 3 | $2,311,898 |
+| **Total** | **$11,788,606** |
 
-Totals use unrounded daily amounts. The historical replay ends December 3, 2026. Input coverage is incomplete before March 2024. June 1–2, 2023 remain unpriced. December 4–12, 2026 fall outside the record. Forward paper decisions through December 13, 2026 cover 1 pending and 0 missing or unverified days. No forward P&L has settled.
+Totals use unrounded daily amounts. This release replaces the earlier portfolio. Its December 13 commitment belongs to the retired series and remains in Git history. The historical replay ends December 3, 2026. Input coverage is incomplete before March 2024. June 1–2, 2023 remain unpriced. December 4–13, 2026 fall outside the record. The first forward operating day is scheduled for December 14, 2026.
 
 ## Data and verification
 

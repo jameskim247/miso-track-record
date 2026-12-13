@@ -1,16 +1,16 @@
-"""Compare the fixed investor snapshot and generate the current README from Core."""
+"""Compare the fixed investor snapshot and generate the current README from Agreement + cap."""
 import csv
 import re
 from records import ROOT, BEGIN, END, FIRST, D, date, require, sha, summary, table, DAILY
 
-HISTORY = 'f32f8e4cbe51828536aa323f1d41bf870f811b7076fe3755e359d9304ec12a83'
+HISTORY = '616e4ace7a6bb74e6bf6b29bad0e3a43d8d48513f58e597615c077453faa61a1'
 DOCUMENTS = {
-    'currentiq-miso-investor-brief.pdf': '0d05b584c6f6742e3cc0f49c38265915577d288077d46b1828df9d640372d356',
-    'miso-investor-overview.md': '9b7b20177fdaf113e31fe9d7ae6734c19f571738d151f680724cb68280f38ed7',
-    'fees.md': 'd826b97d2434fbdf8d2929e76c13d51445b51c35bed0a4fa5321afb1b34e92e1',
-    'submission-credit.md': '41fff855e4e8aff62e5f12fbf7821e81b0d0558e081974dbf62400ab4fc975f4',
-    'assets/miso-historical-performance-data.csv': 'a86a45ae19f7c5bd7d7eb8627449fe053fdc8b44fa252a753503a9aa871057a9',
-    'assets/miso-historical-performance.png': '5a116f487b0196d830387ccb3cfd831c18e784422d25151aeef602e0f93ecc0a',
+    'currentiq-miso-investor-brief.pdf': 'dccd3533a8bac99fe138b01184ff3576bf029d29ce425cc88cd5d7216c29f528',
+    'miso-investor-overview.md': 'a09af1f1cb19c3ebd838ae1fe70211e0a424cfba826c8e0ab905f1131a2345ed',
+    'fees.md': 'bf8dea4a0868316318ee9e01726c0f38764e8572d416e334d1fddfa8ed347d6d',
+    'submission-credit.md': '9e5e117d7eff7b5233acecf3adc0d0f75a95998d80af8a3442723927792f4d97',
+    'assets/miso-historical-performance-data.csv': '1509b05fd9edd925ceba95ec4bdb68db346876e300999bf86172d4a4be30b981',
+    'assets/miso-historical-performance.png': 'd251a53a313b00b9bc82d5958291fbde5acf2ac748d281412c351e1813aef57d',
 }
 
 
@@ -52,7 +52,7 @@ def readme(rows, years):
                     f"Forward paper decisions through {long(fwd[-1]['date'])} cover {pending:,} pending and "
                     f"{other:,} missing or unverified days. No forward P&L has settled.")
     else:
-        schedule = 'The first forward operating day is scheduled for December 13, 2026.'
+        schedule = 'The first forward operating day is scheduled for December 14, 2026.'
     return f"""# CurrentIQ | MISO Virtual Trading
 
 **Systematic electricity-market trading research for capital and execution partners.**
@@ -63,13 +63,13 @@ CurrentIQ develops proprietary research and proposed daily portfolios for Midcon
 
 ## Latest published paper results
 
-{long(BEGIN)}–{long(total['latest_settled_date'])} · {len(priced):,} priced days · 6× modeled quantities
+{long(BEGIN)}–{long(total['latest_settled_date'])} · {len(priced):,} priced days · 2× capped Agreement quantities
 
 | Portfolio | Modeled net P&L | Maximum modeled drawdown |
 |---|---:|---:|
-| **Core** | **{money(total['total_pnl'])}** | **{money(-D(total['max_pnl_drawdown']))}** |
+| **Agreement + cap** | **{money(total['total_pnl'])}** | **{money(-D(total['max_pnl_drawdown']))}** |
 
-**Basis.** Hypothetical paper results at six times the original research quantities, assuming unchanged market prices and proportional awards. Modeled P&L deducts $0.13 per awarded MWh. The baseline excludes market impact, financing and additional participant-specific settlement charges. Execution capacity at this size remains unverified.
+**Basis.** Hypothetical paper results at twice the capped Agreement quantities, assuming unchanged market prices and proportional awards. Modeled P&L deducts $0.13 per awarded MWh. The baseline excludes market impact, financing and additional participant-specific settlement charges. Execution capacity at this size remains unverified.
 
 ### Annualized daily P&L Sharpe
 
@@ -83,7 +83,7 @@ The ratio uses mean daily net dollar P&L divided by its sample standard deviatio
 |---|---:|
 {lines}
 
-Totals use unrounded daily amounts. The historical replay ends December 3, 2026. Input coverage is incomplete before March 2024. June 1–2, 2023 remain unpriced. December 4–12, 2026 fall outside the record. {schedule}
+Totals use unrounded daily amounts. This release replaces the earlier portfolio. Its December 13 commitment belongs to the retired series and remains in Git history. The historical replay ends December 3, 2026. Input coverage is incomplete before March 2024. June 1–2, 2023 remain unpriced. December 4–13, 2026 fall outside the record. {schedule}
 
 ## Data and verification
 

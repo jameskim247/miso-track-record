@@ -1,4 +1,4 @@
-"""Deterministic public Core tables. All cash arithmetic uses decimal dollars."""
+"""Deterministic public Agreement + cap tables. All cash arithmetic uses decimal dollars."""
 import csv
 import datetime as dt
 import hashlib
@@ -12,7 +12,7 @@ from statistics import stdev
 ROOT = Path(__file__).resolve().parents[1]
 CORE = ROOT / 'data/core'
 PROOF = ROOT / 'proof/core'
-BEGIN, END, FIRST = '2021-01-01', '2026-12-03', '2026-12-13'
+BEGIN, END, FIRST = '2021-01-01', '2026-12-03', '2026-12-14'
 DAY = dt.timedelta(days=1)
 date = dt.date.fromisoformat
 DAILY = 'date signal_date status pnl gross_pnl cumulative_pnl pnl_drawdown placed_mw awarded_mw fill_rate settlement_proof_id proof_id'.split()
@@ -132,16 +132,16 @@ def output(evidence):
     years = list(groups(daily, 'year'))
     replay = [x for x in daily if x['date']<=END]
     hist = summary(replay)
-    require(len(replay)==2163 and hist['total_pnl']=='9879704.178000' and
-            hist['max_pnl_drawdown']=='-524647.848000' and hist['gross_pnl']=='12968599.260000'
-            and hist['awarded_mw']=='23760731.400000', 'Historical control totals')
-    meta = dict(portfolio='Core', currency='USD', sizing_multiple=6, market_impact=False,
+    require(len(replay)==2163 and hist['total_pnl']=='11788606.440000' and
+            hist['max_pnl_drawdown']=='-448449.708000' and hist['gross_pnl']=='14261660.088000'
+            and hist['awarded_mw']=='19023489.600000', 'Historical control totals')
+    meta = dict(portfolio='Agreement + cap', currency='USD', sizing_multiple=2, sizing_basis='Double each final capped Agreement order before modeled clearing', market_impact=False,
                 fee_per_awarded_mwh='0.13', last_record=daily[-1]['date'],
                 historical=dict(first=BEGIN, last=END, priced_days=2161, unpriced_days=['2023-06-01','2023-06-02'],
                     pre_march_2024='Conditional on incomplete input timestamps or node connectivity. Of 1,155 decisions, 828 use undated lagged price files.',
                     missing_prices='Missing auction prices are modeled as no award. A crossed order lacking a settlement price excludes the entire day.',
-                    evidence='Retrospective aggregate receipts. No historical pre-bid timestamp claims.', results=hist),
-                outside_record=dict(first='2026-12-04', last='2026-12-12'),
+                    evidence='Retrospective aggregate receipts for the replacement series. The predecessor commitment for December 13 is excluded. No historical pre-bid timestamp claims.', results=hist),
+                outside_record=dict(first='2026-12-04', last='2026-12-13'),
                 forward=dict(first_scheduled_operating_day=FIRST, days=len(daily)-len(replay),
                              priced_days=sum(x['date']>=FIRST and x['status']=='settled' for x in daily),
                              results=summary([x for x in daily if x['date']>=FIRST]),

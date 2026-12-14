@@ -2,6 +2,7 @@
 import sys
 sys.dont_write_bytecode = True
 import documents
+import market
 import records
 import risk
 import settlement
@@ -10,7 +11,7 @@ from records import ROOT, require, sha
 MANIFEST = ROOT/'proof/records.sha256'
 FIXED = {
     '.gitattributes', '.gitignore', '.github/workflows/verify.yml', 'README.md',
-    *(f'scripts/{name}.py' for name in ('verify','records','risk','documents','settlement')),
+    *(f'scripts/{name}.py' for name in ('verify','records','risk','documents','settlement','market')),
     *(f'data/docs/{name}' for name in documents.DOCUMENTS),
     *(f'data/risk/{name}' for name in ('execution_daily.csv','stress_daily.csv','stress.csv','stress.md')),
 }
@@ -22,10 +23,11 @@ def emit(path, data, build):
     require(path.read_bytes()==data, 'Mismatch '+path.relative_to(ROOT).as_posix())
 
 
-def check(build=False):
+def check(build=False, marks=None):
     receipts, proofs = settlement.validated()
     files, rows, years = records.output(receipts)
-    files[ROOT/'README.md'] = documents.readme(rows, years)
+    files[market.PATH], stages = market.render(receipts, marks)
+    files[ROOT/'README.md'] = documents.readme(rows, years, market.overview(stages))
     for path, data in files.items():
         emit(path, data, build)
     risk.verify()

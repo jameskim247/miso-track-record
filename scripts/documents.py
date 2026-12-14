@@ -24,7 +24,7 @@ def long(day):
     return f'{t:%B} {t.day}, {t.year}'
 
 
-def readme(rows, years):
+def readme(rows, years, overview):
     priced = [r for r in rows if r['status']=='settled']
     total = summary(priced)
     common = [r for r in priced if '2024-01-01'<=r['date']<='2026-11-30']
@@ -61,7 +61,9 @@ CurrentIQ develops proprietary research and proposed daily portfolios for Midcon
 
 **[Read the investor brief (PDF)](data/docs/currentiq-miso-investor-brief.pdf)** · **[Explore the detailed overview](data/docs/miso-investor-overview.md)**
 
-## Latest published paper results
+{overview}
+
+## Settled paper results
 
 {long(BEGIN)}–{long(total['latest_settled_date'])} · {len(priced):,} priced days
 

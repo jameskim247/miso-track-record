@@ -10,7 +10,7 @@ CurrentIQ develops proprietary research and proposed daily portfolios for Midcon
 
 | Operating day | Stage | Submitted MWh | DA crossings¹ MWh | Modeled awards MWh | Net P&L |
 |---|---|---:|---:|---:|---:|
-| 2026-12-15 | Sealed | 93,696.0 | — | — | — |
+| 2026-12-15 | Day-ahead prices | 93,696.0 | 12,768.0 | — | — |
 | 2026-12-14 | Day-ahead prices | 93,085.2 | 12,504.0 | — | — |
 
 ¹ Day-ahead crossings show quantity passing the auction price test before the disconnected-node check. Final rows show modeled awards in place of crossings.

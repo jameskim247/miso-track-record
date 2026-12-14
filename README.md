@@ -10,6 +10,7 @@ CurrentIQ develops proprietary research and proposed daily portfolios for Midcon
 
 | Operating day | Stage | Submitted MWh | DA crossings¹ MWh | Modeled awards MWh | Net P&L |
 |---|---|---:|---:|---:|---:|
+| 2026-12-15 | Sealed | 93,696.0 | — | — | — |
 | 2026-12-14 | Day-ahead prices | 93,085.2 | 12,504.0 | — | — |
 
 ¹ Day-ahead crossings show quantity passing the auction price test before the disconnected-node check. Final rows show modeled awards in place of crossings.
@@ -46,7 +47,7 @@ The ratio uses mean daily net dollar P&L divided by its sample standard deviatio
 | 2026 through December 3 | $2,311,898 |
 | **Total** | **$11,788,606** |
 
-Totals use unrounded daily amounts. This release replaces the earlier portfolio. Its December 13 commitment belongs to the retired series and remains in Git history. The historical replay ends December 3, 2026. Input coverage is incomplete before March 2024. June 1–2, 2023 remain unpriced. December 4–13, 2026 fall outside the record. Forward paper decisions through December 14, 2026 cover 1 pending and 0 missing or unverified days. No forward P&L has settled.
+Totals use unrounded daily amounts. This release replaces the earlier portfolio. Its December 13 commitment belongs to the retired series and remains in Git history. The historical replay ends December 3, 2026. Input coverage is incomplete before March 2024. June 1–2, 2023 remain unpriced. December 4–13, 2026 fall outside the record. Forward paper decisions through December 15, 2026 cover 2 pending and 0 missing or unverified days. No forward P&L has settled.
 
 ## Data and verification
 

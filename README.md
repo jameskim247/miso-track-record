@@ -1,13 +1,13 @@
 # CurrentIQ | MISO Virtual Trading
 
-Jan 1, 2023 to Dec 14, 2026 · 1,440 daily observations  
+Jan 1, 2023 to Dec 14, 2026 · 1,442 daily observations  
 Simulated P&L in USD after modeled costs.
 
 [Investor brief (PDF)](data/docs/currentiq-miso-investor-brief.pdf) · [Investor overview](data/docs/miso-investor-overview.md)
 
 | Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
 |---:|---:|---:|---:|
-| **$6,972,704** | **4.614** | **-$206,638** | **-$119,945** |
+| **$6,985,771** | **4.619** | **-$206,638** | **-$119,945** |
 
 ![Cumulative P&L and drawdown](data/docs/assets/performance.svg)
 
@@ -18,7 +18,7 @@ Simulated P&L in USD after modeled costs.
 | 2023 | $1,705,267 | -$206,638 | -$110,196 |
 | 2024 | $1,648,688 | -$146,692 | -$71,155 |
 | 2025 | $1,303,534 | -$206,394 | -$119,945 |
-| 2026 | $2,315,215 | -$133,102 | -$78,968 |
+| 2026 | $2,328,282 | -$133,102 | -$78,968 |
 
 ## Risk
 

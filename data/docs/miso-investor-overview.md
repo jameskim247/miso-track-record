@@ -7,7 +7,7 @@ Simulated P&L in USD after modeled costs.
 
 | Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
 |---:|---:|---:|---:|
-| **$6,995,121** | **4.620** | **-$206,638** | **-$119,945** |
+| **$6,995,116** | **4.620** | **-$206,638** | **-$119,945** |
 
 ![Cumulative P&L and drawdown](assets/performance.svg)
 
@@ -18,7 +18,7 @@ Simulated P&L in USD after modeled costs.
 | 2023 | $1,705,267 | -$206,638 | -$110,196 |
 | 2024 | $1,648,688 | -$146,692 | -$71,155 |
 | 2025 | $1,303,534 | -$206,394 | -$119,945 |
-| 2026 | $2,337,632 | -$133,102 | -$78,968 |
+| 2026 | $2,337,627 | -$133,102 | -$78,968 |
 
 ## Coverage
 

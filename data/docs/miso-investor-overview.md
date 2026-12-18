@@ -2,13 +2,13 @@
 
 Jan 1, 2023 to Dec 17, 2026 · 1,447 daily observations
 
-Simulated P&L in USD.
+Simulated P&L in USD. Excludes RSG and constraint charges we could not verify.
 
 [Investor brief (PDF)](currentiq-miso-investor-brief.pdf) · [Repository](../../README.md)
 
 | Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
 |---:|---:|---:|---:|
-| **$7,028,733** | **4.637** | **-$206,638** | **-$119,945** |
+| **$7,415,337** | **4.891** | **-$204,649** | **-$119,660** |
 
 ![Cumulative P&L and drawdown](assets/performance.svg)
 
@@ -16,10 +16,12 @@ Simulated P&L in USD.
 
 | Year | P&L | Sharpe | Max drawdown | Worst day | Required capital | ROC |
 |---|---:|---:|---:|---:|---:|---:|
-| 2023 | $1,705,267.26 | 4.174 | -$206,638 | -$110,196 | — | — |
-| 2024 | $1,648,687.50 | 4.437 | -$146,692 | -$71,155 | — | — |
-| 2025 | $1,303,534.24 | 3.205 | -$206,394 | -$119,945 | — | — |
-| 2026 YTD | $2,371,244.22 | 7.331 | -$133,102 | -$78,968 | — | — |
+| 2023 | $1,799,059.02 | 4.405 | -$204,152 | -$109,776 | $7,438,912.44 | 24.89% |
+| 2024 | $1,741,056.13 | 4.684 | -$142,611 | -$70,838 | $7,446,183.95 | 23.80% |
+| 2025 | $1,387,363.14 | 3.409 | -$204,649 | -$119,660 | $8,436,281.69 | 17.24% |
+| 2026 YTD | $2,487,858.24 | 7.690 | -$128,184 | -$78,528 | $7,226,342.70 | 35.15% |
+
+Estimated capital includes operating cash and twice the maximum drawdown. ROC includes 4% annual interest on available cash.
 
 Sharpe uses daily P&L and sample volatility, annualized by √365. Annual drawdowns reset each January.
 

@@ -1,6 +1,6 @@
 # CurrentIQ | MISO Virtual Trading
 
-Jan 1, 2023 to Dec 23, 2026 · 1,453 daily observations
+Jan 1, 2023 to Dec 24, 2026 · 1,454 daily observations
 
 Simulated P&L in USD. Excludes RSG and constraint charges we could not verify.
 
@@ -8,7 +8,7 @@ Simulated P&L in USD. Excludes RSG and constraint charges we could not verify.
 
 | Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
 |---:|---:|---:|---:|
-| **$7,440,559** | **4.894** | **-$204,649** | **-$119,660** |
+| **$7,453,026** | **4.901** | **-$204,649** | **-$119,660** |
 
 ![Cumulative P&L and drawdown](data/docs/assets/performance.svg)
 
@@ -19,7 +19,7 @@ Simulated P&L in USD. Excludes RSG and constraint charges we could not verify.
 | 2023 | $1,799,059.02 | 4.405 | -$204,152 | -$109,776 | $7,438,912.44 | 24.89% |
 | 2024 | $1,741,056.13 | 4.684 | -$142,611 | -$70,838 | $7,446,183.95 | 23.80% |
 | 2025 | $1,387,363.14 | 3.409 | -$204,649 | -$119,660 | $8,436,281.69 | 17.24% |
-| 2026 YTD | $2,513,081.21 | 7.677 | -$128,184 | -$78,528 | $7,226,342.70 | 35.52% |
+| 2026 YTD | $2,525,547.74 | 7.703 | -$128,184 | -$78,528 | $7,226,342.70 | 35.70% |
 
 Estimated capital includes operating cash and twice the maximum drawdown. ROC includes 4% annual interest on available cash.
 

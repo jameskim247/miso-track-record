@@ -30,7 +30,7 @@ One row per operating date. The two running measures continue across calendar ye
 
 ```csv
 date,pnl,cumulative_pnl,drawdown,decision_id
-2026-12-26,-111.490000,4864062.840000,-111.490000,
+2026-12-26,-110.790000,4864063.540000,-110.790000,
 ```
 
 | Column | Meaning |
@@ -54,11 +54,11 @@ period_start,period_end,days,calendar_days,pnl,max_drawdown,worst_day,positive_d
 
 ## 3. Monthly · 46 rows
 
-Each row covers a calendar month. December 2026 recorded **46,770.61 USD** over 26 days. Of those, 15 were profitable.
+Each row covers a calendar month. December 2026 recorded **46,771.31 USD** over 26 days. Of those, 15 were profitable.
 
 ```csv
 period_start,period_end,days,calendar_days,pnl,max_drawdown,worst_day,positive_days
-2026-12-01,2026-12-26,26,31,46770.610000,-12895.990000,-9297.370000,15
+2026-12-01,2026-12-26,26,31,46771.310000,-12895.990000,-9297.370000,15
 ```
 
 ### Columns shared by weekly and monthly files
@@ -82,7 +82,7 @@ One row per calendar year, through December 26, 2026. The first row starts on Ma
 
 ```csv
 year,period_start,period_end,days,calendar_days,pnl,max_drawdown,worst_day,sharpe,positive_months,months
-2026,2026-01-01,2026-12-26,360,365,1477735.330000,-234136.230000,-118148.340000,3.5361,10,12
+2026,2026-01-01,2026-12-26,360,365,1477736.030000,-234136.230000,-118148.340000,3.5361,10,12
 ```
 
 The date bounds, day counts, P&L, drawdown and worst day use the definitions above. These additional fields describe performance within each year.
@@ -100,7 +100,7 @@ The full-period summary used in the headline comparison. This file uses the comp
 
 ```csv
 period_start,period_end,days,total_pnl,annualized_pnl,sharpe,annualized_roc_pct,max_drawdown,max_drawdown_pct,worst_day,positive_months,months
-2023-03-03,2026-12-26,1395,4864062.840000,1272675.940215,3.0377,77.6532,-319460.930000,-19.4921,-125985.500000,38,46
+2023-03-03,2026-12-26,1395,4864063.540000,1272676.123369,3.0377,77.6533,-319460.930000,-19.4921,-125985.500000,38,46
 ```
 
 | Column | Meaning |

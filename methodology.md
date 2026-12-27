@@ -2,7 +2,7 @@
 
 [Results](README.md) · [Investor brief](investor-brief.pdf) · [CSV definitions](data/README.md)
 
-**Simulation · March 3, 2023 – December 25, 2026**. These results replace the previous reporting format. Changes to strategy selection, sizing, clearing and charges make earlier series unsuitable for splicing into this record.
+**Simulation · March 3, 2023 – December 26, 2026**. These results replace the previous reporting format. Changes to strategy selection, sizing, clearing and charges make earlier series unsuitable for splicing into this record.
 
 ## Market inputs and coverage
 
@@ -22,11 +22,11 @@ For the reference size, operating funding is the greater of a $1M planning floor
 
 | Choice | Operating | Reserve | Funding | Adverse P&L / year | Adverse Sharpe | Adverse ROC |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Short | $1,000,000 | $638,922 | $1,638,922 | $637,108 | 1.72 | 37.27% |
-| Long + Short | $1,735,247 | $924,174 | $2,659,421 | $885,790 | 1.76 | 27.79% |
-| Balanced | $1,463,433 | $932,725 | $2,396,158 | $718,284 | 1.60 | 24.49% |
-| Long | $1,000,000 | $576,648 | $1,576,648 | $384,278 | 1.50 | 21.93% |
-| Balanced + Short | $2,278,010 | $1,492,880 | $3,770,890 | $943,502 | 1.31 | 20.04% |
+| Short | $1,000,000 | $638,922 | $1,638,922 | $636,621 | 1.72 | 37.24% |
+| Long + Short | $1,735,247 | $924,174 | $2,659,421 | $884,141 | 1.76 | 27.74% |
+| Balanced | $1,463,433 | $932,725 | $2,396,158 | $714,965 | 1.60 | 24.38% |
+| Long | $1,000,000 | $576,648 | $1,576,648 | $383,020 | 1.50 | 21.86% |
+| Balanced + Short | $2,278,010 | $1,492,880 | $3,770,890 | $939,975 | 1.30 | 19.97% |
 
 Annualized trading ROC equals average daily trading P&L times 365 divided by modeled funding. Calendar returns use each period’s actual P&L over that same fixed denominator. Figures exclude interest, financing, business overhead, taxes, management fees and partner compensation. The adverse sensitivity uses a funding denominator at least as large as the reference case.
 
@@ -42,7 +42,7 @@ The original choices were ordered by the geometric mean of ordinary and adverse 
 
 ## Recent results
 
-Estimated settlement charges or preliminary prices apply to 2026-12-19 to 2026-12-25.
+Estimated settlement charges or preliminary prices apply to 2026-12-19 to 2026-12-26.
 
-Orders for 2026-12-19 to 2026-12-25 were reconstructed after the cutoff. These dates do not establish on-time decisions.
+Orders for 2026-12-19 to 2026-12-26 were reconstructed after the cutoff. These dates do not establish on-time decisions.
 

@@ -30,7 +30,7 @@ One row per operating date. The two running measures continue across calendar ye
 
 ```csv
 date,pnl,cumulative_pnl,drawdown,decision_id
-2026-12-27,1358.940000,4867902.590000,0.000000,b7e82bb1639d051343df56813c3660c7c1eb4ac6f2965550ff781e925fc2d4e0
+2026-12-27,1358.940000,4867902.590000,0.000000,06dce258470bf924e81c9704ce3b53c4541d58f100476b0ff622d966c137ba26
 ```
 
 | Column | Meaning |

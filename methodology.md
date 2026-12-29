@@ -14,6 +14,8 @@ A cleared demand bid buys at the day-ahead price and sells at the real-time pric
 
 The account recalculates charges on hourly net sales. It aggregates estimated adverse line flows once for the charge allocation and gives no credit for unverified counterflows. The method retains the line estimates from the individual strategies. The simulation starts March 3, 2023. Participant-specific real-time revenue sufficiency guarantee (RSG) charges are uncertain, especially for March 2023. We could not verify every input publication time. The replay retains the original research constraints and precision, uses dated administration, distribution and constraint charges, and estimates demand make-whole costs.
 
+**Order handling from December 30, 2026.** For each delivery hour, the model sets a price limit on every order and nets opposing bids and offers at the same location within each account before clearing. The decision ID links the source orders and the resulting price curves. Some earlier orders were modeled as price takers without explicit limits. Earlier results and IDs are unchanged. A host should confirm filing eligibility and review exposure after partial awards.
+
 Price impact is the modeled change in clearing price caused by the submitted orders. A portfolio is evaluated as one account, including interacting orders and common charges. Its results cannot be reproduced by adding the component returns. Historical market data cannot establish actual incremental fills, participant-specific credit terms or final invoices.
 
 ## Capital and return

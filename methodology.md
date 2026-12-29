@@ -12,7 +12,7 @@ A cleared demand bid buys at the day-ahead price and sells at the real-time pric
 - **Long** — Focuses on buying day-ahead where real-time prices are expected to be higher.
 - **Short** — Focuses on selling day-ahead where real-time prices are expected to be lower.
 
-The account recalculates charges on hourly net sales. It aggregates estimated adverse line flows once for the charge allocation and gives no credit for unverified counterflows. The method retains the line estimates from the individual strategies. The simulation starts March 3, 2023. Participant-specific real-time revenue sufficiency guarantee (RSG) charges are uncertain, especially for March 2023. We could not verify every input publication time. The replay retains the original research constraints and precision, uses dated administration, distribution and constraint charges, and estimates demand make-whole costs. Two public reports omit constraint factors for 22 hours. Those allocations are excluded.
+The account recalculates charges on hourly net sales. It aggregates estimated adverse line flows once for the charge allocation and gives no credit for unverified counterflows. The method retains the line estimates from the individual strategies. The simulation starts March 3, 2023. Participant-specific real-time revenue sufficiency guarantee (RSG) charges are uncertain, especially for March 2023. We could not verify every input publication time. MISO determines awards at the [day-ahead ex ante price](https://help.misoenergy.org/knowledgebase/article/KA-01138/en-us) and settles energy at the ex post price. The model applies the same estimated price impact to both and calculates virtual make-whole credits by location, hour and direction. It uses dated administrative, distribution and constraint charges and estimates demand make-whole costs. Two public reports omit constraint factors for 22 hours. Those allocations are excluded.
 
 Price impact is the modeled change in clearing price caused by the submitted orders. A portfolio is evaluated as one account, including interacting orders and common charges. Its results cannot be reproduced by adding the component returns. Historical market data cannot establish actual incremental fills, participant-specific credit terms or final invoices.
 
@@ -22,11 +22,11 @@ For the reference size, operating funding is the greater of a $1M planning floor
 
 | Choice | Operating | Reserve | Funding | Adverse P&L / year | Adverse Sharpe | Adverse ROC |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Short | $1,000,000 | $638,922 | $1,638,922 | $635,423 | 1.72 | 37.16% |
-| Long + Short | $1,734,365 | $922,241 | $2,656,606 | $886,032 | 1.76 | 27.82% |
-| Balanced | $1,463,403 | $932,725 | $2,396,127 | $713,842 | 1.59 | 24.34% |
-| Long | $1,000,000 | $573,212 | $1,573,212 | $382,777 | 1.50 | 21.84% |
-| Balanced + Short | $2,277,552 | $1,491,986 | $3,769,538 | $941,037 | 1.31 | 20.01% |
+| Short | $1,000,000 | $637,601 | $1,637,601 | $635,405 | 1.72 | 37.21% |
+| Long + Short | $1,734,165 | $921,761 | $2,655,926 | $886,512 | 1.76 | 27.86% |
+| Balanced | $1,464,553 | $932,771 | $2,397,325 | $714,556 | 1.60 | 24.35% |
+| Long | $1,000,000 | $574,161 | $1,574,161 | $383,220 | 1.50 | 21.86% |
+| Balanced + Short | $2,277,690 | $1,492,535 | $3,770,226 | $942,791 | 1.31 | 20.04% |
 
 Annualized trading ROC equals average daily trading P&L times 365 divided by modeled funding. Calendar returns use each period’s actual P&L over that same fixed denominator. Figures exclude interest, financing, business overhead, taxes, management fees and partner compensation. The adverse sensitivity uses a funding denominator at least as large as the reference case.
 

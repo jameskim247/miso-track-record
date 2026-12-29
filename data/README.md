@@ -30,7 +30,7 @@ One row per operating date. The two running measures continue across calendar ye
 
 ```csv
 date,pnl,cumulative_pnl,drawdown,decision_id
-2026-12-27,1358.940000,4865524.000000,0.000000,b7e82bb1639d051343df56813c3660c7c1eb4ac6f2965550ff781e925fc2d4e0
+2026-12-27,1358.940000,4867902.590000,0.000000,b7e82bb1639d051343df56813c3660c7c1eb4ac6f2965550ff781e925fc2d4e0
 ```
 
 | Column | Meaning |
@@ -82,7 +82,7 @@ One row per calendar year, through December 27, 2026. The first row starts on Ma
 
 ```csv
 year,period_start,period_end,days,calendar_days,pnl,max_drawdown,worst_day,sharpe,positive_months,months
-2026,2026-01-01,2026-12-27,361,365,1479196.490000,-234136.230000,-118148.340000,3.5346,10,12
+2026,2026-01-01,2026-12-27,361,365,1479539.490000,-234136.700000,-118148.340000,3.5355,10,12
 ```
 
 The date bounds, day counts, P&L, drawdown and worst day use the definitions above. These additional fields describe performance within each year.
@@ -100,7 +100,7 @@ The full-period summary used in the headline comparison. This file uses the comp
 
 ```csv
 period_start,period_end,days,total_pnl,annualized_pnl,sharpe,annualized_roc_pct,max_drawdown,max_drawdown_pct,worst_day,positive_months,months
-2023-03-03,2026-12-27,1396,4865524.000000,1272146.318052,3.0375,77.6209,-319460.930000,-19.4921,-125985.500000,38,46
+2023-03-03,2026-12-27,1396,4867902.590000,1272768.227328,3.0393,77.6589,-319460.920000,-19.4921,-125985.500000,38,46
 ```
 
 | Column | Meaning |
@@ -120,7 +120,7 @@ Calendar periods and one `full` row. The file contains returns and downside as p
 
 ```csv
 period,period_start,period_end,roc_pct,max_drawdown_pct,worst_day_pct
-full,2023-03-03,2026-12-27,296.8735,-19.4921,-7.6871
+full,2023-03-03,2026-12-27,297.0186,-19.4921,-7.6871
 ```
 
 | Column | Meaning |
@@ -131,7 +131,7 @@ full,2023-03-03,2026-12-27,296.8735,-19.4921,-7.6871
 | `max_drawdown_pct` | Most negative within-period drawdown as a percentage of funding. |
 | `worst_day_pct` | Lowest daily P&L during the period as a percentage of funding. |
 
-Each alternative uses one fixed full-history funding denominator for all rows. For Short, the cumulative trading ROC was **296.87%** across 1396 days. Multiplying that percentage by 365 and dividing by 1396 gives the **77.62% annualized trading ROC** in `performance.csv`. Neither figure estimates what a smaller pilot would earn.
+Each alternative uses one fixed full-history funding denominator for all rows. For Short, the cumulative trading ROC was **297.02%** across 1396 days. Multiplying that percentage by 365 and dividing by 1396 gives the **77.66% annualized trading ROC** in `performance.csv`. Neither figure estimates what a smaller pilot would earn.
 
 [Return to overview](../README.md)
 

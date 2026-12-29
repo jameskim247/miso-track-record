@@ -2,7 +2,7 @@
 
 MISO virtual bids trade location-specific differences between day-ahead and real-time prices.
 
-**Simulated results · March 3, 2023 – December 27, 2026 · 1,396 days**  
+**Simulated results · March 3, 2023 – December 28, 2026 · 1,397 days**  
 After modeled price impact and settlement charges. The strategies were developed and ranked with knowledge of this history.
 
 [One-page brief](investor-brief.pdf) · [Daily records and CSV guide](data/README.md) · [Methodology](methodology.md) · [All markets](https://github.com/jameskim247/currentiq-power-trading)
@@ -11,11 +11,11 @@ After modeled price impact and settlement charges. The strategies were developed
 
 | Choice | P&L / year | Sharpe | ROC | Max drawdown | Worst day | Positive months |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **[Short](data/strategies/short/daily.csv)** | $1.27M | 3.04 | 77.7% | -19.5% | -$126K | 38 / 46 |
-| **[Long + Short](data/portfolios/long-short/daily.csv)** | $2.01M | 3.49 | 75.7% | -17.4% | -$166K | 39 / 46 |
-| [Balanced](data/strategies/balanced/daily.csv) | $1.79M | 3.54 | 74.6% | -19.5% | -$189K | 38 / 46 |
-| [Long](data/strategies/long/daily.csv) | $917K | 3.11 | 58.3% | -18.2% | -$94K | 35 / 46 |
-| [Balanced + Short](data/portfolios/balanced-short/daily.csv) | $2.72M | 3.35 | 72.1% | -19.8% | -$259K | 40 / 46 |
+| **[Short](data/strategies/short/daily.csv)** | $1.27M | 3.04 | 77.6% | -19.5% | -$126K | 38 / 46 |
+| **[Long + Short](data/portfolios/long-short/daily.csv)** | $2.01M | 3.48 | 75.6% | -17.4% | -$166K | 39 / 46 |
+| [Balanced](data/strategies/balanced/daily.csv) | $1.78M | 3.54 | 74.5% | -19.5% | -$189K | 38 / 46 |
+| [Long](data/strategies/long/daily.csv) | $916K | 3.11 | 58.2% | -18.2% | -$94K | 35 / 46 |
+| [Balanced + Short](data/portfolios/balanced-short/daily.csv) | $2.71M | 3.34 | 72.0% | -19.8% | -$259K | 40 / 46 |
 
 P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured against modeled funding. The first two rows led the ranking at the original selection date.
 
@@ -23,13 +23,13 @@ P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured aga
 
 ## Trading P&L by year
 
-| Choice | 2023 | 2024 | 2025 | 2026 to Dec 27 | Total |
+| Choice | 2023 | 2024 | 2025 | 2026 to Dec 28 | Total |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Short | $1,034,516 | $1,452,622 | $901,225 | $1,479,539 | $4,867,903 |
-| Long + Short | $1,953,247 | $2,314,693 | $1,220,715 | $2,199,529 | $7,688,184 |
-| Balanced | $2,238,836 | $1,964,534 | $1,075,518 | $1,556,286 | $6,835,174 |
-| Long | $1,129,118 | $1,154,273 | $417,603 | $804,730 | $3,505,724 |
-| Balanced + Short | $2,906,703 | $2,936,264 | $1,752,329 | $2,803,620 | $10,398,916 |
+| Short | $1,034,516 | $1,452,622 | $901,225 | $1,477,342 | $4,865,705 |
+| Long + Short | $1,953,247 | $2,314,693 | $1,220,715 | $2,196,309 | $7,684,965 |
+| Balanced | $2,238,836 | $1,964,534 | $1,075,518 | $1,549,334 | $6,828,222 |
+| Long | $1,129,118 | $1,154,273 | $417,603 | $803,723 | $3,504,718 |
+| Balanced + Short | $2,906,703 | $2,936,264 | $1,752,329 | $2,793,937 | $10,389,233 |
 
 Dollar results cover only the dates shown. Individual years are not annualized.
 

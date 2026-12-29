@@ -2,7 +2,7 @@
 
 [Strategy and portfolio overview](../README.md) · [Calculation methods](../methodology.md) · [Investor brief](../investor-brief.pdf)
 
-**Simulated results from March 3, 2023 through December 27, 2026.** Every folder describes one alternative. All P&L figures include modeled own-price impact and settlement charges. Each portfolio models its bids together. See the [results](../README.md#results) for context.
+**Simulated results from March 3, 2023 through December 28, 2026.** Every folder describes one alternative. All P&L figures include modeled own-price impact and settlement charges. Each portfolio models its bids together. See the [results](../README.md#results) for context.
 
 ## Files by strategy and portfolio
 
@@ -22,15 +22,15 @@ Start with **performance.csv** to compare the alternatives, then open **annual.c
 - Dollar fields use USD. The export retains six decimal places so daily sums reconcile with longer periods. Round the final sum for display.
 - Fields ending in _pct use percentage points. A value of 8.2500 means 8.25%. Sharpe is a unitless ratio. Counts are whole numbers.
 - Trading P&L and ROC exclude cash interest, financing, management and partner fees, taxes and operating overhead.
-- A zero means a measured zero. All 1,396 dates in the stated window are present. A partial calendar period has fewer included days than calendar days.
+- A zero means a measured zero. All 1,397 dates in the stated window are present. A partial calendar period has fewer included days than calendar days.
 
-## 1. Daily · 1,396 rows
+## 1. Daily · 1,397 rows
 
 One row per operating date. The two running measures continue across calendar years.
 
 ```csv
 date,pnl,cumulative_pnl,drawdown,decision_id
-2026-12-27,1358.940000,4867902.590000,0.000000,06dce258470bf924e81c9704ce3b53c4541d58f100476b0ff622d966c137ba26
+2026-12-28,-2197.500000,4865705.090000,-2197.500000,4d1f452f16a08e28848bd3cdea1e34231c21cbc4a78b54e34c9e5b7252c79cb6
 ```
 
 | Column | Meaning |
@@ -43,22 +43,22 @@ date,pnl,cumulative_pnl,drawdown,decision_id
 
 [Market inputs, coverage and estimation limits](../methodology.md#market-inputs-and-coverage)
 
-## 2. Weekly · 200 rows
+## 2. Weekly · 201 rows
 
-Weeks run Monday through Sunday. Boundary weeks count only the days in the record. The last week ends on December 27, 2026. The example uses the preceding complete week.
+Weeks run Monday through Sunday. Boundary weeks count only the days in the record. The last week ends on December 28, 2026. The example uses the preceding complete week.
 
 ```csv
 period_start,period_end,days,calendar_days,pnl,max_drawdown,worst_day,positive_days
-2026-12-14,2026-12-20,7,7,9883.730000,-12895.990000,-9297.370000,3
+2026-12-21,2026-12-27,7,7,16406.310000,-112.120000,-112.120000,5
 ```
 
 ## 3. Monthly · 46 rows
 
-Each row covers a calendar month. December 2026 recorded **48,231.77 USD** over 27 days. Of those, 16 were profitable.
+Each row covers a calendar month. December 2026 recorded **46,034.27 USD** over 28 days. Of those, 16 were profitable.
 
 ```csv
 period_start,period_end,days,calendar_days,pnl,max_drawdown,worst_day,positive_days
-2026-12-01,2026-12-27,27,31,48231.770000,-12895.990000,-9297.370000,16
+2026-12-01,2026-12-28,28,31,46034.270000,-12895.990000,-9297.370000,16
 ```
 
 ### Columns shared by weekly and monthly files
@@ -78,11 +78,11 @@ Only P&L and counts for non-overlapping periods can be added. Recompute drawdown
 
 ## 4. Annual · 4 rows
 
-One row per calendar year, through December 27, 2026. The first row starts on March 3, 2023. The last row contains 361 of 365 days. Its P&L excludes later dates.
+One row per calendar year, through December 28, 2026. The first row starts on March 3, 2023. The last row contains 362 of 365 days. Its P&L excludes later dates.
 
 ```csv
 year,period_start,period_end,days,calendar_days,pnl,max_drawdown,worst_day,sharpe,positive_months,months
-2026,2026-01-01,2026-12-27,361,365,1479539.490000,-234136.700000,-118148.340000,3.5355,10,12
+2026,2026-01-01,2026-12-28,362,365,1477341.990000,-234136.700000,-118148.340000,3.5249,10,12
 ```
 
 The date bounds, day counts, P&L, drawdown and worst day use the definitions above. These additional fields describe performance within each year.
@@ -100,7 +100,7 @@ The full-period summary used in the headline comparison. This file uses the comp
 
 ```csv
 period_start,period_end,days,total_pnl,annualized_pnl,sharpe,annualized_roc_pct,max_drawdown,max_drawdown_pct,worst_day,positive_months,months
-2023-03-03,2026-12-27,1396,4867902.590000,1272768.227328,3.0393,77.6589,-319460.920000,-19.4921,-125985.500000,38,46
+2023-03-03,2026-12-28,1397,4865705.090000,1271283.004903,3.0368,77.5683,-319460.920000,-19.4921,-125985.500000,38,46
 ```
 
 | Column | Meaning |
@@ -120,7 +120,7 @@ Calendar periods and one `full` row. The file contains returns and downside as p
 
 ```csv
 period,period_start,period_end,roc_pct,max_drawdown_pct,worst_day_pct
-full,2023-03-03,2026-12-27,297.0186,-19.4921,-7.6871
+full,2023-03-03,2026-12-28,296.8845,-19.4921,-7.6871
 ```
 
 | Column | Meaning |
@@ -131,7 +131,7 @@ full,2023-03-03,2026-12-27,297.0186,-19.4921,-7.6871
 | `max_drawdown_pct` | Most negative within-period drawdown as a percentage of funding. |
 | `worst_day_pct` | Lowest daily P&L during the period as a percentage of funding. |
 
-Each alternative uses one fixed full-history funding denominator for all rows. For Short, the cumulative trading ROC was **297.02%** across 1396 days. Multiplying that percentage by 365 and dividing by 1396 gives the **77.66% annualized trading ROC** in `performance.csv`. Neither figure estimates what a smaller pilot would earn.
+Each alternative uses one fixed full-history funding denominator for all rows. For Short, the cumulative trading ROC was **296.88%** across 1397 days. Multiplying that percentage by 365 and dividing by 1397 gives the **77.57% annualized trading ROC** in `performance.csv`. Neither figure estimates what a smaller pilot would earn.
 
 [Return to overview](../README.md)
 

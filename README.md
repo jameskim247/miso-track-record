@@ -2,7 +2,7 @@
 
 MISO virtual bids trade location-specific differences between day-ahead and real-time prices.
 
-**Simulated results · March 3, 2023 – December 28, 2026 · 1,397 days**  
+**Simulated results · March 3, 2023 – December 29, 2026 · 1,398 days**  
 After modeled price impact and settlement charges. The strategies were developed and ranked with knowledge of this history.
 
 [One-page brief](investor-brief.pdf) · [Daily records and CSV guide](data/README.md) · [Methodology](methodology.md) · [All markets](https://github.com/jameskim247/currentiq-power-trading)
@@ -11,11 +11,11 @@ After modeled price impact and settlement charges. The strategies were developed
 
 | Choice | P&L / year | Sharpe | ROC | Max drawdown | Worst day | Positive months |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **[Short](data/strategies/short/daily.csv)** | $1.27M | 3.04 | 77.7% | -19.5% | -$126K | 38 / 46 |
+| **[Short](data/strategies/short/daily.csv)** | $1.27M | 3.04 | 77.6% | -19.5% | -$126K | 38 / 46 |
 | **[Long + Short](data/portfolios/long-short/daily.csv)** | $2.01M | 3.48 | 75.6% | -17.4% | -$166K | 39 / 46 |
-| [Balanced](data/strategies/balanced/daily.csv) | $1.79M | 3.54 | 74.5% | -19.5% | -$189K | 38 / 46 |
-| [Long](data/strategies/long/daily.csv) | $916K | 3.11 | 58.2% | -18.2% | -$94K | 35 / 46 |
-| [Balanced + Short](data/portfolios/balanced-short/daily.csv) | $2.72M | 3.35 | 72.1% | -19.8% | -$259K | 40 / 46 |
+| [Balanced](data/strategies/balanced/daily.csv) | $1.78M | 3.54 | 74.4% | -19.5% | -$189K | 38 / 46 |
+| [Long](data/strategies/long/daily.csv) | $915K | 3.11 | 58.1% | -18.2% | -$94K | 35 / 46 |
+| [Balanced + Short](data/portfolios/balanced-short/daily.csv) | $2.72M | 3.35 | 72.0% | -19.8% | -$259K | 40 / 46 |
 
 P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured against modeled funding. The first two rows led the ranking at the original selection date.
 
@@ -23,7 +23,7 @@ P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured aga
 
 ## Trading P&L by year
 
-| Choice | 2023 | 2024 | 2025 | 2026 to Dec 28 | Total |
+| Choice | 2023 | 2024 | 2025 | 2026 to Dec 29 | Total |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | Short | $1,033,858 | $1,452,644 | $906,244 | $1,475,909 | $4,868,655 |
 | Long + Short | $1,950,621 | $2,319,419 | $1,224,004 | $2,195,175 | $7,689,220 |

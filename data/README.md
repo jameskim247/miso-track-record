@@ -30,7 +30,7 @@ One row per operating date. The two running measures continue across calendar ye
 
 ```csv
 date,pnl,cumulative_pnl,drawdown,decision_id
-2026-12-29,0.000000,4868654.800000,-2257.430000,75f91800f6e1dabcef6a5ab369c7e111e4627e31554c5b05e1326328f1cde0d9
+2026-12-29,0.000000,4868662.710000,-2257.430000,75f91800f6e1dabcef6a5ab369c7e111e4627e31554c5b05e1326328f1cde0d9
 ```
 
 | Column | Meaning |
@@ -49,16 +49,16 @@ Weeks run Monday through Sunday. Boundary weeks count only the days in the recor
 
 ```csv
 period_start,period_end,days,calendar_days,pnl,max_drawdown,worst_day,positive_days
-2026-12-21,2026-12-27,7,7,16461.810000,-112.270000,-112.270000,5
+2026-12-21,2026-12-27,7,7,16469.780000,-112.270000,-112.270000,5
 ```
 
 ## 3. Monthly · 46 rows
 
-Each row covers a calendar month. December 2026 recorded **46,140.79 USD** over 29 days. Of those, 16 were profitable.
+Each row covers a calendar month. December 2026 recorded **46,148.71 USD** over 29 days. Of those, 16 were profitable.
 
 ```csv
 period_start,period_end,days,calendar_days,pnl,max_drawdown,worst_day,positive_days
-2026-12-01,2026-12-29,29,31,46140.790000,-12784.180000,-9186.360000,16
+2026-12-01,2026-12-29,29,31,46148.710000,-12784.230000,-9186.410000,16
 ```
 
 ### Columns shared by weekly and monthly files
@@ -82,7 +82,7 @@ One row per calendar year, through December 29, 2026. The first row starts on Ma
 
 ```csv
 year,period_start,period_end,days,calendar_days,pnl,max_drawdown,worst_day,sharpe,positive_months,months
-2026,2026-01-01,2026-12-29,363,365,1475908.730000,-236286.140000,-118148.340000,3.5127,10,12
+2026,2026-01-01,2026-12-29,363,365,1475916.640000,-236286.280000,-118148.340000,3.5128,10,12
 ```
 
 The date bounds, day counts, P&L, drawdown and worst day use the definitions above. These additional fields describe performance within each year.
@@ -100,7 +100,7 @@ The full-period summary used in the headline comparison. This file uses the comp
 
 ```csv
 period_start,period_end,days,total_pnl,annualized_pnl,sharpe,annualized_roc_pct,max_drawdown,max_drawdown_pct,worst_day,positive_months,months
-2023-03-03,2026-12-29,1398,4868654.800000,1271143.778255,3.0363,77.6223,-318800.380000,-19.4675,-125985.500000,38,46
+2023-03-03,2026-12-29,1398,4868662.710000,1271145.843455,3.0363,77.6225,-318800.380000,-19.4675,-125985.500000,38,46
 ```
 
 | Column | Meaning |
@@ -120,7 +120,7 @@ Calendar periods and one `full` row. The file contains returns and downside as p
 
 ```csv
 period,period_start,period_end,roc_pct,max_drawdown_pct,worst_day_pct
-full,2023-03-03,2026-12-29,297.3041,-19.4675,-7.6933
+full,2023-03-03,2026-12-29,297.3046,-19.4675,-7.6933
 ```
 
 | Column | Meaning |

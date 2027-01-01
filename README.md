@@ -2,7 +2,7 @@
 
 MISO virtual bids trade location-specific differences between day-ahead and real-time prices.
 
-**Simulated results · March 3, 2023 – December 30, 2026 · 1,399 days**  
+**Simulated results · March 3, 2023 – December 31, 2026 · 1,400 days**  
 After modeled price impact and settlement charges. The strategies were developed and ranked with knowledge of this history.
 
 [One-page brief](investor-brief.pdf) · [Daily records and CSV guide](data/README.md) · [Methodology](methodology.md) · [All markets](https://github.com/jameskim247/currentiq-power-trading)
@@ -11,10 +11,10 @@ After modeled price impact and settlement charges. The strategies were developed
 
 | Choice | P&L / year | Sharpe | ROC | Max drawdown | Worst day | Positive months |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **[Short](data/strategies/short/daily.csv)** | $1.27M | 3.03 | 77.4% | -19.5% | -$126K | 38 / 46 |
+| **[Short](data/strategies/short/daily.csv)** | $1.27M | 3.02 | 77.3% | -19.5% | -$126K | 38 / 46 |
 | **[Long + Short](data/portfolios/long-short/daily.csv)** | $2.00M | 3.47 | 75.4% | -17.4% | -$166K | 38 / 46 |
-| [Balanced](data/strategies/balanced/daily.csv) | $1.78M | 3.54 | 74.3% | -19.5% | -$189K | 38 / 46 |
-| [Long](data/strategies/long/daily.csv) | $914K | 3.11 | 58.1% | -18.2% | -$94K | 35 / 46 |
+| [Balanced](data/strategies/balanced/daily.csv) | $1.78M | 3.54 | 74.4% | -19.5% | -$189K | 38 / 46 |
+| [Long](data/strategies/long/daily.csv) | $915K | 3.11 | 58.1% | -18.2% | -$94K | 35 / 46 |
 | [Balanced + Short](data/portfolios/balanced-short/daily.csv) | $2.71M | 3.34 | 71.8% | -19.8% | -$259K | 40 / 46 |
 
 P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured against modeled funding. The first two rows led the ranking at the original selection date.
@@ -23,13 +23,13 @@ P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured aga
 
 ## Trading P&L by year
 
-| Choice | 2023 | 2024 | 2025 | 2026 to Dec 30 | Total |
+| Choice | 2023 | 2024 | 2025 | 2026 to Dec 31 | Total |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Short | $1,033,858 | $1,452,644 | $906,244 | $1,462,613 | $4,855,359 |
-| Long + Short | $1,950,621 | $2,319,419 | $1,224,004 | $2,181,885 | $7,675,930 |
-| Balanced | $2,238,384 | $1,966,070 | $1,080,385 | $1,546,396 | $6,831,235 |
-| Long | $1,129,528 | $1,156,558 | $418,360 | $800,580 | $3,505,025 |
-| Balanced + Short | $2,903,643 | $2,939,821 | $1,761,493 | $2,776,756 | $10,381,713 |
+| Short | $1,033,858 | $1,452,644 | $906,244 | $1,462,067 | $4,854,813 |
+| Long + Short | $1,950,621 | $2,319,419 | $1,224,004 | $2,184,802 | $7,678,846 |
+| Balanced | $2,238,384 | $1,966,070 | $1,080,385 | $1,555,171 | $6,840,010 |
+| Long | $1,129,528 | $1,156,558 | $418,360 | $804,074 | $3,508,520 |
+| Balanced + Short | $2,903,643 | $2,939,821 | $1,761,493 | $2,784,781 | $10,389,738 |
 
 Dollar results cover only the dates shown. Individual years are not annualized.
 
